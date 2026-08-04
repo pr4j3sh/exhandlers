@@ -1,0 +1,32 @@
+---
+custom_edit_url: null
+---
+
+```ts
+function initPostgres(config: Object = {})
+```
+
+<div>
+  <span className="badge badge--success">async</span>
+</div>
+
+Initializes a PostgreSQL connection pool using `pg.Pool`.
+
+**Returns**: Promise&lt;Object&gt;
+- Resolves to a PostgreSQL connection pool instance.
+
+|PARAMETER|TYPE|OPTIONAL|DEFAULT|DESCRIPTION|
+|:---:|:---:|:---:|:---:|:---:|
+|config|Object|✔️|{}|PostgreSQL configuration options.<br />  See the official pg package documentation for more details:|
+|config.connectionString|string|||Connection string for PostgreSQL.|
+|config.poolConfig|Object|✔️|{}|Additional pg.Pool configuration options.|
+
+**Throws**: Error
+
+Rejects if `config.connectionString` is missing or the connection fails.
+**See**:
+- [https://node-postgres.com/apis/client#new-client](https://node-postgres.com/apis/client#new-client)
+```js
+const pool = await initPostgres({ connectionString: "postgres://user:pass@localhost:5432/mydb" });
+```
+

@@ -8,11 +8,11 @@ const {
   streamHandler,
   logHandler,
 } = require("./src/log.handler");
-const { mongoHandler } = require("./src/mongo.handler");
+const { initMongo } = require("./src/mongo.handler");
 const { notFoundHandler } = require("./src/notFound.handler");
 const { hashHandler, passwordHandler } = require("./src/password.handler");
 const { initPostgres, postgresHandler } = require("./src/postgres.handler");
-const { queueHandler } = require("./src/queue.handler");
+const { initQueue } = require("./src/queue.handler");
 const { rateLimitHandler } = require("./src/rateLimit.handler");
 const { initRedis } = require("./src/redis.handler");
 const { socketHandler } = require("./src/socket.handler");
@@ -28,13 +28,13 @@ module.exports = {
   initLogger,
   streamHandler,
   logHandler,
-  mongoHandler,
+  initMongo,
   notFoundHandler,
   hashHandler,
   passwordHandler,
   initPostgres,
   postgresHandler,
-  queueHandler,
+  initQueue,
   rateLimitHandler,
   initRedis,
   socketHandler,

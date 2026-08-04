@@ -1,32 +1,37 @@
 const amqplib = require("amqplib");
-const { exit } = require("process");
 
 /**
  * Establishes a connection to a RabbitMQ server.
  *
  * @async
- * @function queueHandler
- * @param {string} uri - The AMQP server connection URI.
- * @returns {Promise<Object>} Resolves to a RabbitMQ connection instance.
+ * @function initQueue
+ * @param {Object} config - AMQP connection configuration.
+ * @param {string} config.uri - The AMQP server connection URI.
+ * @param {Object} [config.amqpOptions={}] - Additional amqplib socket options.
  *   See the official amqplib package documentation for more details:
  *   @see {@link https://www.npmjs.com/package/amqplib}
  *
- * @throws Will log an error and exit the process if the connection fails.
+ * @returns {Promise<Object>} Resolves to a RabbitMQ connection instance.
+ *
+ * @throws {Error} Rejects if `config.uri` is missing or the connection fails.
  *
  * @example
  * ```js
- * const conn = await queueHandler("amqp://localhost");
+ * const conn = await initQueue({ uri: "amqp://localhost" });
  * const channel = await conn.createChannel();
  * ```
  */
-const queueHandler = async (uri) => {
+async function initQueue({ uri, ...amqpOptions } = {}) {
+  if (!uri) {
+    throw new Error("amqp: config.uri is required");
+  }
   try {
-    const conn = await amqplib.connect(uri);
+    const conn = await amqplib.connect(uri, amqpOptions);
+    console.log("connected to amqp");
     return conn;
   } catch (error) {
-    console.error(error);
-    exit(1);
+    throw new Error(`amqp: connection failed - ${error.message}`);
   }
-};
+}
 
-module.exports = { queueHandler };
+module.exports = { initQueue };

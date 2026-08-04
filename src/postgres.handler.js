@@ -1,42 +1,43 @@
-const { exit } = require("process");
 const { Pool } = require("pg");
 
 /**
  * Initializes a PostgreSQL connection pool using `pg.Pool`.
  *
+ * @async
  * @function initPostgres
  * @param {Object} config - PostgreSQL configuration options.
  *   See the official pg package documentation for more details:
  *   @see {@link https://node-postgres.com/apis/client#new-client}
  *
  * @param {string} config.connectionString - Connection string for PostgreSQL.
- * @returns {Pool} PostgreSQL connection pool instance.
+ * @param {Object} [config.poolConfig={}] - Additional pg.Pool configuration options.
+ * @returns {Promise<Object>} Resolves to a PostgreSQL connection pool instance.
  *
- * @throws Will log an error and exit the process if the connection string is missing or the connection fails.
+ * @throws {Error} Rejects if `config.connectionString` is missing or the connection fails.
  *
  * @example
  * ```js
- * const pool = initPostgres({ connectionString: "postgres://user:pass@localhost:5432/mydb" });
+ * const pool = await initPostgres({ connectionString: "postgres://user:pass@localhost:5432/mydb" });
  * ```
  */
-function initPostgres(config) {
-  if (!config?.connectionString) {
-    console.error("postgres URI not found");
-    exit(1);
+async function initPostgres({ connectionString, ...poolConfig } = {}) {
+  if (!connectionString) {
+    throw new Error("postgres: config.connectionString is required");
   }
-  const pool = new Pool(config);
+  const pool = new Pool({ connectionString, ...poolConfig });
 
-  pool
-    .connect()
-    .then(() => {
-      console.log("connected to postgres");
-    })
-    .catch((error) => {
-      console.error(error.message);
-      exit(1);
-    });
+  pool.on("error", (error) => {
+    console.error(`postgres: ${error.message}`);
+  });
 
-  return pool;
+  try {
+    const client = await pool.connect();
+    client.release();
+    console.log("connected to postgres");
+    return pool;
+  } catch (error) {
+    throw new Error(`postgres: connection failed - ${error.message}`);
+  }
 }
 
 /**

@@ -1,0 +1,33 @@
+---
+custom_edit_url: null
+---
+
+```ts
+function initQueue(config: Object = {})
+```
+
+<div>
+  <span className="badge badge--success">async</span>
+</div>
+
+Establishes a connection to a RabbitMQ server.
+
+**Returns**: Promise&lt;Object&gt;
+- Resolves to a RabbitMQ connection instance.
+
+|PARAMETER|TYPE|OPTIONAL|DEFAULT|DESCRIPTION|
+|:---:|:---:|:---:|:---:|:---:|
+|config|Object|✔️|{}|AMQP connection configuration.|
+|config.uri|string|||The AMQP server connection URI.|
+|config.amqpOptions|Object|✔️|{}|Additional amqplib socket options.<br />  See the official amqplib package documentation for more details:|
+
+**Throws**: Error
+
+Rejects if `config.uri` is missing or the connection fails.
+**See**:
+- [https://www.npmjs.com/package/amqplib](https://www.npmjs.com/package/amqplib)
+```js
+const conn = await initQueue({ uri: "amqp://localhost" });
+const channel = await conn.createChannel();
+```
+

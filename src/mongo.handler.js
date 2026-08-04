@@ -1,37 +1,36 @@
-const { exit } = require("process");
 const mongoose = require("mongoose");
 
 /**
  * Connects to a MongoDB database using Mongoose.
  *
  * @async
- * @function mongoHandler
- * @param {string} uri - MongoDB connection URI.
- * @param {Object} [config={}] - Additional Mongoose connection options.
+ * @function initMongo
+ * @param {Object} config - MongoDB connection configuration.
+ * @param {string} config.uri - MongoDB connection URI.
+ * @param {Object} [config.mongooseConfig={}] - Additional Mongoose connection options.
  *   See the official mongoose package documentation for more details:
  *   @see {@link https://www.npmjs.com/package/mongoose}
  *
- * @returns {Promise<void>} Resolves when connected, exits process on failure.
+ * @returns {Promise<Object>} Resolves to the Mongoose connection when connected.
  *
- * @throws Will log an error and exit the process if the connection fails.
+ * @throws {Error} Rejects if `config.uri` is missing or the connection fails.
  *
  * @example
  * ```js
- * mongoHandler("mongodb://localhost:27017/mydb", { useNewUrlParser: true, useUnifiedTopology: true });
+ * const mongoose = await initMongo({ uri: "mongodb://localhost:27017/mydb" });
  * ```
  */
-async function mongoHandler(uri, config = {}) {
+async function initMongo({ uri, ...mongooseConfig } = {}) {
   if (!uri) {
-    console.error("mongodb URI not found");
-    exit(1);
+    throw new Error("mongo: config.uri is required");
   }
   try {
-    await mongoose.connect(uri, config);
+    await mongoose.connect(uri, mongooseConfig);
     console.log("connected to mongodb");
+    return mongoose.connection;
   } catch (error) {
-    console.error(error.message);
-    exit(1);
+    throw new Error(`mongo: connection failed - ${error.message}`);
   }
 }
 
-module.exports = { mongoHandler };
+module.exports = { initMongo };

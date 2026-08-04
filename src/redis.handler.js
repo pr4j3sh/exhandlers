@@ -1,40 +1,42 @@
-const { exit } = require("process");
 const { createClient } = require("redis");
 
 /**
  * Initializes a Redis client using the `redis` package.
  *
+ * @async
  * @function initRedis
  * @param {Object} config - Redis configuration options.
  *   See the official redis package documentation for more details:
  *   @see {@link https://www.npmjs.com/package/redis}
  *
  * @param {string} config.url - Redis connection URL.
- * @returns {Object} Redis client instance.
+ * @param {Object} [config.redisConfig={}] - Additional redis client configuration options.
+ * @returns {Promise<Object>} Resolves to a connected Redis client instance.
  *
- * @throws Will log an error and exit the process if the Redis URL is missing or the connection fails.
+ * @throws {Error} Rejects if `config.url` is missing or the connection fails.
  *
  * @example
  * ```js
- * const redisClient = initRedis({ url: "redis://localhost:6379" });
+ * const redisClient = await initRedis({ url: "redis://localhost:6379" });
  * ```
  */
-function initRedis(config) {
-  if (!config?.url) {
-    console.error("redis URI not found");
-    exit(1);
+async function initRedis({ url, ...redisConfig } = {}) {
+  if (!url) {
+    throw new Error("redis: config.url is required");
   }
-  const client = createClient(config);
+  const client = createClient({ url, ...redisConfig });
 
-  client
-    .connect()
-    .then(() => console.log("connected to redis"))
-    .catch((error) => {
-      console.error(error);
-      exit(1);
-    });
+  client.on("error", (error) => {
+    console.error(`redis: ${error.message}`);
+  });
 
-  return client;
+  try {
+    await client.connect();
+    console.log("connected to redis");
+    return client;
+  } catch (error) {
+    throw new Error(`redis: connection failed - ${error.message}`);
+  }
 }
 
 module.exports = { initRedis };
