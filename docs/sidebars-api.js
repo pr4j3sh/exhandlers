@@ -14,6 +14,8 @@ module.exports = {
         "api/asyncHandler",
         "api/authenticationHandler",
         "api/corsHandler",
+        "api/encryptHandler",
+        "api/decryptHandler",
         "api/errorHandler",
         "api/initLogger",
         "api/streamHandler",

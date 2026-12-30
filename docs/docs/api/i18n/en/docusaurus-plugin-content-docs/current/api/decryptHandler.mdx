@@ -1,0 +1,34 @@
+---
+custom_edit_url: null
+---
+
+```ts
+function decryptHandler(encryptedData: string, secret: string \| Buffer, options: Object = {})
+```
+
+<div>
+
+</div>
+
+Decrypts a payload produced by `encryptHandler` using AES-256-GCM and HKDF-SHA256.<br /><br />Expects input formatted as `salt:iv:authTag:ciphertext`.<br />  See the official Node.js crypto module documentation for more details:
+
+**Returns**: string
+- The decrypted plaintext decoded as a UTF-8 string.
+
+|PARAMETER|TYPE|OPTIONAL|DEFAULT|DESCRIPTION|
+|:---:|:---:|:---:|:---:|:---:|
+|encryptedData|string|||The encrypted payload string to decrypt.|
+|secret|string \| Buffer|||Non-empty secret key used during encryption.|
+|options|Object|✔️|{}|Decryption options.|
+|options.encoding|string|✔️|"hex"|Encoding used for the payload (`hex`, `base64`, or `base64url`).|
+|options.aad|string \| Buffer|✔️||Optional Additional Authenticated Data matching encryption.|
+
+**See**:
+- [https://nodejs.org/api/crypto.html](https://nodejs.org/api/crypto.html)
+```js
+const decrypted = decryptHandler(encrypted, "mySecretKey");
+const decryptedBase64 = decryptHandler(encryptedBase64, "mySecretKey", {
+  encoding: "base64",
+});
+```
+

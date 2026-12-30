@@ -4,7 +4,7 @@
   "version": "2.0.0",
   "main": "dist/bundle.js",
   "scripts": {
-    "test": "echo \"Running tests...\" && exit 0",
+    "test": "node --test",
     "build": "node esbuild.config.js",
     "dev": "node index.js",
     "docs": "npx jsdoc-to-mdx -c config.json"

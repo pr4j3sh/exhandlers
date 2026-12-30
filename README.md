@@ -21,6 +21,7 @@ By integrating `exhandlers`, developers can eliminate the need to write common h
 - **Rate Limiting Handler** – Protects APIs from excessive requests.
 - **Password Handler** – Utility functions for password hashing and validation.
 - **Token Handler** – Utility function for generating and validating JWTs.
+- **Encryption Handler** – Utility functions for encrypting and decrypting data using AES-256-GCM.
 
 ### Database Handlers
 

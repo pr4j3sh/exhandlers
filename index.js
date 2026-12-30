@@ -1,6 +1,7 @@
 const { asyncHandler } = require("./src/async.handler");
 const { authenticationHandler } = require("./src/authentication.handler");
 const { corsHandler } = require("./src/cors.handler");
+const { encryptHandler, decryptHandler } = require("./src/encryption.handler");
 const { errorHandler } = require("./src/error.handler");
 const {
   transports,
@@ -23,6 +24,8 @@ module.exports = {
   asyncHandler,
   authenticationHandler,
   corsHandler,
+  encryptHandler,
+  decryptHandler,
   errorHandler,
   transports,
   initLogger,

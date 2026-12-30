@@ -1,0 +1,34 @@
+---
+custom_edit_url: null
+---
+
+```ts
+function encryptHandler(data: string \| Buffer, secret: string \| Buffer, options: Object = {})
+```
+
+<div>
+
+</div>
+
+Encrypts data using AES-256-GCM with a key derived via HKDF-SHA256.<br /><br />Output format is `salt:iv:authTag:ciphertext` encoded using the chosen encoding.<br />  See the official Node.js crypto module documentation for more details:
+
+**Returns**: string
+- The encrypted payload formatted as `salt:iv:authTag:ciphertext`.
+
+|PARAMETER|TYPE|OPTIONAL|DEFAULT|DESCRIPTION|
+|:---:|:---:|:---:|:---:|:---:|
+|data|string \| Buffer|||The plaintext string or Buffer to encrypt.|
+|secret|string \| Buffer|||Non-empty secret key used for key derivation.|
+|options|Object|✔️|{}|Encryption options.|
+|options.encoding|string|✔️|"hex"|Output encoding (`hex`, `base64`, or `base64url`).|
+|options.aad|string \| Buffer|✔️||Optional Additional Authenticated Data.|
+
+**See**:
+- [https://nodejs.org/api/crypto.html](https://nodejs.org/api/crypto.html)
+```js
+const encrypted = encryptHandler("sensitive data", "mySecretKey");
+const encryptedBase64 = encryptHandler("sensitive data", "mySecretKey", {
+  encoding: "base64",
+});
+```
+
